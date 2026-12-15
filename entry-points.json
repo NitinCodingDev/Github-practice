@@ -4,7 +4,42 @@
     {
       "filePath": "Main.xaml",
       "uniqueId": "9913bb0e-914b-42cf-b658-e0819f3f206e",
-      "type": "process"
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_FirstNumber": {
+            "type": "number",
+            "minimum": -1.7976931348623157E+308,
+            "maximum": 1.7976931348623157E+308,
+            "description": "First operand for addition. Used directly when in_InteractiveMode is False."
+          },
+          "in_SecondNumber": {
+            "type": "number",
+            "minimum": -1.7976931348623157E+308,
+            "maximum": 1.7976931348623157E+308,
+            "description": "Second operand for addition. Used directly when in_InteractiveMode is False."
+          },
+          "in_InteractiveMode": {
+            "type": "boolean",
+            "description": "Set to True for attended user prompts; set to False for unattended execution or automated unit testing.",
+            "x-default-expression": "True",
+            "default": true
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_Sum": {
+            "type": "number",
+            "minimum": -1.7976931348623157E+308,
+            "maximum": 1.7976931348623157E+308,
+            "description": "Calculated sum of the two numbers."
+          }
+        }
+      }
     }
   ]
 }
