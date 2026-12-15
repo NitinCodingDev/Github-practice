@@ -1,4 +1,14 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" this:Main.in_InteractiveMode="True" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="First operand for addition. Used directly when in_InteractiveMode is False." Name="in_FirstNumber" Type="InArgument(x:Double)" />
+    <x:Property sap2010:Annotation.AnnotationText="Second operand for addition. Used directly when in_InteractiveMode is False." Name="in_SecondNumber" Type="InArgument(x:Double)" />
+    <x:Property sap2010:Annotation.AnnotationText="Set to True for attended user prompts; set to False for unattended execution or automated unit testing." Name="in_InteractiveMode" Type="InArgument(x:Boolean)" />
+    <x:Property sap2010:Annotation.AnnotationText="Calculated sum of the two numbers." Name="out_Sum" Type="OutArgument(x:Double)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -29,6 +39,7 @@
       <x:String>System.Runtime.Serialization</x:String>
       <x:String>System.Reflection</x:String>
       <x:String>System.Numerics</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -77,27 +88,206 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1091,889.6566666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Calculates the sum of two numbers. Supports both interactive attended mode (with input validation) and unattended/testable mode via arguments." DisplayName="Main - Sum Two Numbers" sap:VirtualizedContainerService.HintSize="700,1850" sap2010:WorkflowViewState.IdRef="Sequence_Main">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:Int32" Name="FirstNumber" />
-      <Variable x:TypeArguments="x:Int32" Name="SecondNumber" />
+      <Variable x:TypeArguments="x:Double" Name="numFirst" />
+      <Variable x:TypeArguments="x:Double" Name="numSecond" />
+      <Variable x:TypeArguments="x:String" Name="strUserInput" />
+      <Variable x:TypeArguments="x:Boolean" Name="isValidInput" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="450,123" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Hi There I am Task - A. My Job is to sum two numbers. Please provide numbers to sum&quot;]" />
-    <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="InputDialog_1" IsPassword="False" Label="Enter your First Number" Title="First Number" TopMost="False">
-      <ui:InputDialog.Result>
-        <OutArgument x:TypeArguments="x:Int32">[FirstNumber]</OutArgument>
-      </ui:InputDialog.Result>
-    </ui:InputDialog>
-    <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="InputDialog_2" IsPassword="False" Label="Enter your First Number" Title="Second Number" TopMost="False">
-      <ui:InputDialog.Result>
-        <OutArgument x:TypeArguments="x:Int32">[SecondNumber]</OutArgument>
-      </ui:InputDialog.Result>
-    </ui:InputDialog>
-    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="450,114" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;The Sum of two entered number is &quot; + (FirstNumber +  SecondNumber).ToString]" />
+    <ui:LogMessage DisplayName="Log Start Execution" sap:VirtualizedContainerService.HintSize="638,141" sap2010:WorkflowViewState.IdRef="LogMessage_Start" Level="Info" Message="[String.Format(&quot;Starting Sum Two Numbers workflow. InteractiveMode: {0}&quot;, in_InteractiveMode.ToString)]" />
+    <TryCatch DisplayName="Try Catch - Process Number Addition" sap:VirtualizedContainerService.HintSize="638,1400" sap2010:WorkflowViewState.IdRef="TryCatch_Main">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try - Validate and Calculate" sap:VirtualizedContainerService.HintSize="600,1150" sap2010:WorkflowViewState.IdRef="Sequence_Try">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If Condition="[in_InteractiveMode]" DisplayName="If Interactive Mode Enabled" sap:VirtualizedContainerService.HintSize="538,750" sap2010:WorkflowViewState.IdRef="If_InteractiveMode">
+            <If.Then>
+              <Sequence DisplayName="Then - Gather Validated User Inputs" sap:VirtualizedContainerService.HintSize="504,520" sap2010:WorkflowViewState.IdRef="Sequence_Interactive">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:MessageBox Caption="Task - A | Addition Assistant" ChosenButton="{x:Null}" AutoCloseAfter="00:00:05" DisplayName="Message Box - Welcome" sap:VirtualizedContainerService.HintSize="442,85" sap2010:WorkflowViewState.IdRef="MessageBox_Welcome" Text="[&quot;Hi there, I am Task - A. My job is to sum two numbers. Please provide valid numbers to proceed.&quot;]" TopMost="True" />
+                <Assign DisplayName="Reset Validation Flag for First Number" sap:VirtualizedContainerService.HintSize="442,82" sap2010:WorkflowViewState.IdRef="Assign_Reset1">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[isValidInput]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[Not isValidInput]" DisplayName="While First Number Invalid" sap:VirtualizedContainerService.HintSize="442,100" sap2010:WorkflowViewState.IdRef="While_FirstNumber">
+                  <ui:InterruptibleWhile.Body>
+                    <Sequence DisplayName="Prompt and Parse First Number" sap:VirtualizedContainerService.HintSize="496,450" sap2010:WorkflowViewState.IdRef="Sequence_Prompt1">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog - First Number" sap:VirtualizedContainerService.HintSize="434,239" sap2010:WorkflowViewState.IdRef="InputDialog_First" IsPassword="False" Label="Enter your first number:" Title="First Number" TopMost="True">
+                        <ui:InputDialog.Result>
+                          <OutArgument x:TypeArguments="x:String">[strUserInput]</OutArgument>
+                        </ui:InputDialog.Result>
+                      </ui:InputDialog>
+                      <If Condition="[String.IsNullOrWhiteSpace(strUserInput)]" DisplayName="If First Input Cancelled or Empty" sap:VirtualizedContainerService.HintSize="434,52" sap2010:WorkflowViewState.IdRef="If_Cancel1">
+                        <If.Then>
+                          <Throw DisplayName="Throw BusinessRuleException - Cancelled 1" Exception="[New BusinessRuleException(&quot;Operation cancelled or empty input provided for the first number.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_Cancel1" />
+                        </If.Then>
+                      </If>
+                      <Assign DisplayName="TryParse First Number" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_Parse1">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Boolean">[isValidInput]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Boolean">[Double.TryParse(strUserInput.Trim, numFirst)]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </ui:InterruptibleWhile.Body>
+                </ui:InterruptibleWhile>
+                <Assign DisplayName="Reset Validation Flag for Second Number" sap:VirtualizedContainerService.HintSize="442,82" sap2010:WorkflowViewState.IdRef="Assign_Reset2">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[isValidInput]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[Not isValidInput]" DisplayName="While Second Number Invalid" sap:VirtualizedContainerService.HintSize="442,100" sap2010:WorkflowViewState.IdRef="While_SecondNumber">
+                  <ui:InterruptibleWhile.Body>
+                    <Sequence DisplayName="Prompt and Parse Second Number" sap:VirtualizedContainerService.HintSize="496,450" sap2010:WorkflowViewState.IdRef="Sequence_Prompt2">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog - Second Number" sap:VirtualizedContainerService.HintSize="434,239" sap2010:WorkflowViewState.IdRef="InputDialog_Second" IsPassword="False" Label="Enter your second number:" Title="Second Number" TopMost="True">
+                        <ui:InputDialog.Result>
+                          <OutArgument x:TypeArguments="x:String">[strUserInput]</OutArgument>
+                        </ui:InputDialog.Result>
+                      </ui:InputDialog>
+                      <If Condition="[String.IsNullOrWhiteSpace(strUserInput)]" DisplayName="If Second Input Cancelled or Empty" sap:VirtualizedContainerService.HintSize="434,52" sap2010:WorkflowViewState.IdRef="If_Cancel2">
+                        <If.Then>
+                          <Throw DisplayName="Throw BusinessRuleException - Cancelled 2" Exception="[New BusinessRuleException(&quot;Operation cancelled or empty input provided for the second number.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_Cancel2" />
+                        </If.Then>
+                      </If>
+                      <Assign DisplayName="TryParse Second Number" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_Parse2">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Boolean">[isValidInput]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Boolean">[Double.TryParse(strUserInput.Trim, numSecond)]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </ui:InterruptibleWhile.Body>
+                </ui:InterruptibleWhile>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else - Use Input Arguments" sap:VirtualizedContainerService.HintSize="496,250" sap2010:WorkflowViewState.IdRef="Sequence_NonInteractive">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign DisplayName="Assign First Number from Argument" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_Arg1">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Double">[numFirst]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Double">[in_FirstNumber]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Assign Second Number from Argument" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_Arg2">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Double">[numSecond]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Double">[in_SecondNumber]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Else>
+          </If>
+          <If Condition="[Double.IsNaN(numFirst) OrElse Double.IsInfinity(numFirst) OrElse Double.IsNaN(numSecond) OrElse Double.IsInfinity(numSecond)]" DisplayName="If Invalid Floating Point Values" sap:VirtualizedContainerService.HintSize="538,52" sap2010:WorkflowViewState.IdRef="If_InvalidDouble">
+            <If.Then>
+              <Throw DisplayName="Throw BusinessRuleException - Invalid Number" Exception="[New BusinessRuleException(&quot;Input arguments must be finite, valid numbers.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_InvalidDouble" />
+            </If.Then>
+          </If>
+          <Assign DisplayName="Calculate Sum" sap:VirtualizedContainerService.HintSize="538,82" sap2010:WorkflowViewState.IdRef="Assign_Sum">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Double">[out_Sum]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Double">[numFirst + numSecond]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[in_InteractiveMode]" DisplayName="If Interactive Mode - Display Result" sap:VirtualizedContainerService.HintSize="538,52" sap2010:WorkflowViewState.IdRef="If_DisplayResult">
+            <If.Then>
+              <ui:MessageBox Caption="Calculation Complete" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box - Display Sum" sap:VirtualizedContainerService.HintSize="334,85" sap2010:WorkflowViewState.IdRef="MessageBox_Result" Text="[String.Format(&quot;The sum of {0} and {1} is {2}.&quot;, numFirst.ToString, numSecond.ToString, out_Sum.ToString)]" TopMost="True" />
+            </If.Then>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="604,21" sap2010:WorkflowViewState.IdRef="Catch_BRE">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Handle Business Rule Exception" sap:VirtualizedContainerService.HintSize="450,231" sap2010:WorkflowViewState.IdRef="Sequence_CatchBRE">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Business Rule Warning" sap:VirtualizedContainerService.HintSize="388,141" sap2010:WorkflowViewState.IdRef="LogMessage_BRE" Level="Warn" Message="[String.Format(&quot;Business Rule Exception: {0}&quot;, exception.Message)]" />
+              <Rethrow DisplayName="Rethrow BRE" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="Rethrow_BRE" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="604,21" sap2010:WorkflowViewState.IdRef="Catch_System">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Handle System Exception" sap:VirtualizedContainerService.HintSize="450,231" sap2010:WorkflowViewState.IdRef="Sequence_CatchSys">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log System Error" sap:VirtualizedContainerService.HintSize="388,141" sap2010:WorkflowViewState.IdRef="LogMessage_SysErr" Level="Error" Message="[String.Format(&quot;System Exception in Sum Two Numbers: {0} | Source: {1}&quot;, exception.Message, exception.Source)]" />
+              <Rethrow DisplayName="Rethrow System Exception" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="Rethrow_Sys" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:LogMessage DisplayName="Log End Execution" sap:VirtualizedContainerService.HintSize="638,141" sap2010:WorkflowViewState.IdRef="LogMessage_End" Level="Info" Message="[String.Format(&quot;Completed Sum Two Numbers workflow. Result: {0}&quot;, out_Sum.ToString)]" />
   </Sequence>
 </Activity>

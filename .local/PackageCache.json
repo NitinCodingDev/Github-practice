@@ -84,8 +84,8 @@
         "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.duplex\\4.10.3\\lib/net6.0/System.ServiceModel.Duplex.dll",
         "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.http\\4.10.3\\lib/net6.0/System.ServiceModel.Http.dll",
         "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.nettcp\\4.10.3\\lib/net6.0/System.ServiceModel.NetTcp.dll",
-        "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib/net6.0/System.ServiceModel.dll",
         "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib/net6.0/System.ServiceModel.Primitives.dll",
+        "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib/net6.0/System.ServiceModel.dll",
         "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.security\\4.10.3\\lib/net6.0/System.ServiceModel.Security.dll",
         "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.syndication\\8.0.0\\lib/net8.0/System.ServiceModel.Syndication.dll",
         "C:\\Users\\npandita\\.nuget\\packages\\system.serviceprocess.servicecontroller\\8.0.1\\runtimes/win/lib/net8.0/System.ServiceProcess.ServiceController.dll",
@@ -4428,8 +4428,8 @@
         "Version": "8.0.2"
       },
       "Assemblies": [
-        "C:\\Users\\npandita\\.nuget\\packages\\system.diagnostics.eventlog\\8.0.2\\runtimes\\win\\lib\\net8.0\\System.Diagnostics.EventLog.dll",
-        "C:\\Users\\npandita\\.nuget\\packages\\system.diagnostics.eventlog\\8.0.2\\runtimes\\win\\lib\\net8.0\\System.Diagnostics.EventLog.Messages.dll"
+        "C:\\Users\\npandita\\.nuget\\packages\\system.diagnostics.eventlog\\8.0.2\\runtimes\\win\\lib\\net8.0\\System.Diagnostics.EventLog.Messages.dll",
+        "C:\\Users\\npandita\\.nuget\\packages\\system.diagnostics.eventlog\\8.0.2\\runtimes\\win\\lib\\net8.0\\System.Diagnostics.EventLog.dll"
       ],
       "Path": "C:\\Users\\npandita\\.nuget\\packages\\system.diagnostics.eventlog\\8.0.2"
     },
@@ -4961,8 +4961,8 @@
         "Version": "4.10.3"
       },
       "Assemblies": [
-        "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib\\net6.0\\System.ServiceModel.dll",
-        "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib\\net6.0\\System.ServiceModel.Primitives.dll"
+        "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib\\net6.0\\System.ServiceModel.Primitives.dll",
+        "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib\\net6.0\\System.ServiceModel.dll"
       ],
       "Path": "C:\\Users\\npandita\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3"
     },
